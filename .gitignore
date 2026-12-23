@@ -8,5 +8,6 @@ server/serviceAccountKey.json
 .env
 server/.env
 client/.env
-dist
+dist/
+build/
 .vercel
