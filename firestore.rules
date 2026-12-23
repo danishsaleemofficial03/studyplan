@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
+    function owns() { return signedIn() && resource.data.uid == request.auth.uid; }
+    match /tasks/{id} {
+      allow read, delete: if owns() || isAdmin();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if owns() && request.resource.data.uid == request.auth.uid;
+    }
+    match /courses/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

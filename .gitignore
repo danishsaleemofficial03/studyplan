@@ -1,0 +1,12 @@
+node_modules
+venv
+.venv
+__pycache__
+*.pyc
+serviceAccountKey.json
+server/serviceAccountKey.json
+.env
+server/.env
+client/.env
+dist
+.vercel
